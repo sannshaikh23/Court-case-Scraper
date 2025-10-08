@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Step 2: Select District</h3>
+<form method="POST">
+  <div class="mb-3">
+    <label>District</label>
+    <select name="district" class="form-select" required>
+      <option value="">-- Select District --</option>
+      {% for d in districts %}
+        <option value="{{ d }}">{{ d }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button name="prev" class="btn btn-secondary" value="1">&laquo; Previous</button>
+  <button type="submit" class="btn btn-primary">Next &raquo;</button>
+</form>
+{% endblock %}

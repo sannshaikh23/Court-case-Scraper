@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Step 5: Enter Case Details</h3>
+<form method="POST">
+  <div class="mb-3">
+    <label>Case Number</label>
+    <input name="case_number" type="text" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Case Year</label>
+    <input name="case_year" type="text" class="form-control" required>
+  </div>
+  <button name="prev" class="btn btn-secondary">&laquo; Previous</button>
+  <button type="submit" class="btn btn-primary">Next &raquo;</button>
+</form>
+{% endblock %}

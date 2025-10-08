@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Step 4: Select Case Type</h3>
+<form method="POST">
+  <div class="mb-3">
+    <label>Case Type</label>
+    <select name="case_type" class="form-select" required>
+      <option value="">-- Select Case Type --</option>
+      {% for t in case_types %}
+        <option value="{{ t }}">{{ t }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button name="prev" class="btn btn-secondary">&laquo; Previous</button>
+  <button type="submit" class="btn btn-primary">Next &raquo;</button>
+</form>
+{% endblock %}

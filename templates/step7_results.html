@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h3>Step 7: Case Result</h3>
+  
+  <div class="card p-3 mb-3">
+    <p><strong>Case Number:</strong> {{ result.case_number }}/{{ result.case_year }}</p>
+    <p><strong>Case Type:</strong> {{ result.case_type }}</p>
+    <p><strong>Parties:</strong>
+      {% if result.parties is string %}
+        {{ result.parties }}
+      {% else %}
+        Petitioner: {{ result.parties.petitioner }} vs Respondent: {{ result.parties.respondent }}
+      {% endif %}
+    </p>
+    <p><strong>Status:</strong> {{ result.status }}</p>
+    <p><strong>Next Hearing:</strong> {{ result.next_hearing }}</p>
+  </div>
+
+  {% if result.judgments %}
+    <h5>Available Judgments / Orders:</h5>
+    <ul class="list-group mb-3">
+      {% for judgment in result.judgments %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          {{ judgment.title }}
+          <a href="{{ url_for('download_pdf', pdf_url=judgment.pdf_url) }}" class="btn btn-sm btn-outline-primary">
+            Download PDF
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="alert alert-warning">No judgments/orders available for this case.</div>
+  {% endif %}
+
+  <a href="{{ url_for('home') }}" class="btn btn-secondary">Start New Search</a>
+</div>
+{% endblock %}

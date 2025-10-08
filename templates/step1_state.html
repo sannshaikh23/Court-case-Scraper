@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Step 1: Select State</h3>
+<form method="POST">
+  <div class="mb-3">
+    <label for="state" class="form-label">State</label>
+    <select name="state" class="form-select" required>
+      <option value="">-- Select State --</option>
+      {% for s in states %}
+        <option value="{{ s }}">{{ s }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button type="submit" class="btn btn-primary">Next &raquo;</button>
+</form>
+{% endblock %}
